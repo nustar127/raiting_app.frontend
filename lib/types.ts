@@ -18,7 +18,7 @@ export interface User {
   is_blocked: boolean;
   must_change_password: boolean;
   created_at: string;
- profile?: Profile;
+  profile?: Profile;
 }
 
 export type Profile =
@@ -107,6 +107,8 @@ export interface Period {
   start_date: string;
   end_date: string;
   status: "open" | "closed";
+  courses: number[];
+  faculty?: { id: number; short_name: string };
 }
 
 export interface ValidationErrors {

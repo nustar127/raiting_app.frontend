@@ -1,5 +1,6 @@
-import { Placeholder } from "@/components/layout/Placeholder";
+"use client";
+import { PeriodsView } from "@/components/periods/PeriodsView";
 
 export default function Page() {
-  return <Placeholder title="Периоды рейтинга" description="Открытие и закрытие периодов рейтинга по факультету" />;
+  return <PeriodsView mode="dean" />;
 }
