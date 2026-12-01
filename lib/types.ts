@@ -18,15 +18,32 @@ export interface User {
   is_blocked: boolean;
   must_change_password: boolean;
   created_at: string;
-  // ⚠ Нет в текущем контракте (запрошено у бэка): id профиля, факультет, группа, кафедра
-  profile?: {
-    student_id?: number;
-    teacher_id?: number;
-    faculty_id?: number;
-    group?: { id: number; name: string; current_course: number };
-    department?: { id: number; short_name: string };
-  };
+ profile?: Profile;
 }
+
+export type Profile =
+  | { type: "admin" }
+  | {
+      type: "student";
+      student_id: number;
+      record_book_number: string;
+      status: "active" | "expelled" | "academic_leave";
+      group: { id: number; name: string; current_course: number } | null;
+      faculty: { id: number; name: string; short_name: string } | null;
+      faculty_id: number | null;
+    }
+  | {
+      type: "teacher";
+      teacher_id: number;
+      department: { id: number; name: string; short_name: string };
+      faculty_id: number;
+    }
+  | {
+      type: "dean";
+      dean_employee_id: number;
+      faculty: { id: number; name: string; short_name: string };
+      faculty_id: number;
+    };
 
 export interface LoginResponse {
   token: string;
@@ -47,14 +64,39 @@ export interface PaginationMeta {
 
 export interface Paginated<T> {
   data: T[];
-  links: { first: string | null; last: string | null; prev: string | null; next: string | null };
+  links: {
+    first: string | null;
+    last: string | null;
+    prev: string | null;
+    next: string | null;
+  };
   meta: PaginationMeta;
 }
 
-export interface Faculty { id: number; name: string; short_name: string }
-export interface Department { id: number; faculty_id: number; name: string; short_name: string }
-export interface Group { id: number; faculty_id: number; name: string; enrollment_year: number; current_course: number }
-export interface Discipline { id: number; department_id: number; name: string; code: string }
+export interface Faculty {
+  id: number;
+  name: string;
+  short_name: string;
+}
+export interface Department {
+  id: number;
+  faculty_id: number;
+  name: string;
+  short_name: string;
+}
+export interface Group {
+  id: number;
+  faculty_id: number;
+  name: string;
+  enrollment_year: number;
+  current_course: number;
+}
+export interface Discipline {
+  id: number;
+  department_id: number;
+  name: string;
+  code: string;
+}
 
 export interface Period {
   id: number;
@@ -67,4 +109,6 @@ export interface Period {
   status: "open" | "closed";
 }
 
-export interface ValidationErrors { [field: string]: string[] }
+export interface ValidationErrors {
+  [field: string]: string[];
+}
