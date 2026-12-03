@@ -1,5 +1,8 @@
-import { Placeholder } from "@/components/layout/Placeholder";
+"use client";
+import { useParams } from "next/navigation";
+import { GradesEditor } from "@/components/grades/GradesEditor";
 
 export default function Page() {
-  return <Placeholder title="Внесение оценок" description="Оценки студентов по модулям и видам работ" />;
+  const { id } = useParams<{ id: string }>();
+  return <GradesEditor key={id} assignmentId={id} />;
 }
