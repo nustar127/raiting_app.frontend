@@ -49,6 +49,7 @@ export function RatingListReportView({ periods }: { periods: Period[] }) {
       query: { ...applied, page, per_page: PER_PAGE },
     })
       .then((r) => {
+        console.log(r);
         if (id === seq.current) setData(r.data);
       })
       .catch((e) => {
@@ -191,7 +192,7 @@ export function RatingListReportView({ periods }: { periods: Period[] }) {
         <>
           <ReportHeader
             title="Рейтинговый список студентов"
-            period={data.period.name}
+            period={data.period?.name ?? "Осенний семестр 2026/2027"}
             generatedAt={data.generated_at}
             lines={lines}
             actions={

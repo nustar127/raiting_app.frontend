@@ -89,6 +89,7 @@ export function StudentCardReportView({ periods }: { periods: Period[] }) {
         "/reports/student-card",
         { query: p },
       );
+      console.log(res);
       setData(res.data);
       setParams(p);
     } catch (e) {

@@ -61,7 +61,7 @@ export function GradeCommentsDrawer({
     setFieldError(null);
     setError(null);
     load();
-  }, [load]);
+  }, []);
 
   const submit = async () => {
     if (!text.trim()) {
