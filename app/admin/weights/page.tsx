@@ -1,5 +1,6 @@
-import { Placeholder } from "@/components/layout/Placeholder";
+"use client";
+import { WeightsView } from "@/components/weights/WeightsView";
 
 export default function Page() {
-  return <Placeholder title="Весовые коэффициенты" description="Веса дисциплин, модулей и видов работ по периодам" />;
+  return <WeightsView mode="admin" />;
 }

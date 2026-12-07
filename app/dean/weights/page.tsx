@@ -1,5 +1,6 @@
-import { Placeholder } from "@/components/layout/Placeholder";
+"use client";
+import { WeightsView } from "@/components/weights/WeightsView";
 
 export default function Page() {
-  return <Placeholder title="Утверждение весов" description="Проверка и утверждение весовых коэффициентов на период" />;
+  return <WeightsView mode="dean" />;
 }

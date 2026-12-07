@@ -1,12 +1,32 @@
 import {
-  BarChart3, BookMarked, BookOpen, CalendarCheck, CalendarDays, FileUp, History,
-  LayoutDashboard, Medal, PieChart, SlidersHorizontal, Trophy, TrendingUp, Users,
+  BarChart3,
+  BookMarked,
+  BookOpen,
+  CalendarCheck,
+  CalendarDays,
+  FileUp,
+  History,
+  LayoutDashboard,
+  Medal,
+  PieChart,
+  SlidersHorizontal,
+  Trophy,
+  TrendingUp,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import type { RoleCode } from "./types";
 
-export interface NavItem { href: string; label: string; icon: LucideIcon }
-export interface ExtraPage { pattern: RegExp; label: string; parentHref: string }
+export interface NavItem {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+}
+export interface ExtraPage {
+  pattern: RegExp;
+  label: string;
+  parentHref: string;
+}
 export interface RoleNav {
   /** Подпись под логотипом */
   caption: string;
@@ -27,7 +47,12 @@ export const NAV: Record<RoleCode, RoleNav> = {
       { href: "/admin/users", label: "Пользователи", icon: Users },
       { href: "/admin/reference", label: "Справочники", icon: BookMarked },
       { href: "/admin/curricula", label: "Учебные планы", icon: CalendarDays },
-      { href: "/admin/weights", label: "Весовые коэффициенты", icon: SlidersHorizontal },
+      { href: "/admin/periods", label: "Периоды", icon: CalendarCheck },
+      {
+        href: "/admin/weights",
+        label: "Весовые коэффициенты",
+        icon: SlidersHorizontal,
+      },
       { href: "/admin/dashboards", label: "Дашборды", icon: PieChart },
       { href: "/admin/audit-log", label: "Журнал действий", icon: History },
     ],
@@ -39,8 +64,16 @@ export const NAV: Record<RoleCode, RoleNav> = {
     home: "/dean/periods",
     items: [
       { href: "/dean/periods", label: "Периоды рейтинга", icon: CalendarCheck },
-      { href: "/dean/weights", label: "Утверждение весов", icon: SlidersHorizontal },
-      { href: "/dean/dashboard", label: "Дашборд факультета", icon: LayoutDashboard },
+      {
+        href: "/dean/weights",
+        label: "Утверждение весов",
+        icon: SlidersHorizontal,
+      },
+      {
+        href: "/dean/dashboard",
+        label: "Дашборд факультета",
+        icon: LayoutDashboard,
+      },
       { href: "/dean/reports", label: "Отчёты", icon: BarChart3 },
     ],
     extra: [],
@@ -55,7 +88,11 @@ export const NAV: Record<RoleCode, RoleNav> = {
       { href: "/teacher/rating", label: "Рейтинг по дисциплине", icon: Trophy },
     ],
     extra: [
-      { pattern: /^\/teacher\/disciplines\/[^/]+\/grades$/, label: "Внесение оценок", parentHref: "/teacher/disciplines" },
+      {
+        pattern: /^\/teacher\/disciplines\/[^/]+\/grades$/,
+        label: "Внесение оценок",
+        parentHref: "/teacher/disciplines",
+      },
     ],
   },
   student: {
@@ -65,10 +102,18 @@ export const NAV: Record<RoleCode, RoleNav> = {
     items: [
       { href: "/student/disciplines", label: "Дисциплины", icon: BookOpen },
       { href: "/student/rating", label: "Личный рейтинг", icon: Medal },
-      { href: "/student/dynamics", label: "Динамика рейтинга", icon: TrendingUp },
+      {
+        href: "/student/dynamics",
+        label: "Динамика рейтинга",
+        icon: TrendingUp,
+      },
     ],
     extra: [
-      { pattern: /^\/student\/disciplines\/[^/]+$/, label: "Детализация по дисциплине", parentHref: "/student/disciplines" },
+      {
+        pattern: /^\/student\/disciplines\/[^/]+$/,
+        label: "Детализация по дисциплине",
+        parentHref: "/student/disciplines",
+      },
     ],
   },
 };
@@ -83,8 +128,16 @@ export function resolveNav(role: RoleCode, pathname: string) {
   const extra = nav.extra.find((e) => e.pattern.test(pathname));
   if (extra) {
     const parent = nav.items.find((i) => i.href === extra.parentHref)!;
-    return { activeHref: parent.href, crumbs: [nav.crumbRoot, parent.label, extra.label] };
+    return {
+      activeHref: parent.href,
+      crumbs: [nav.crumbRoot, parent.label, extra.label],
+    };
   }
-  const item = nav.items.find((i) => pathname === i.href || pathname.startsWith(i.href + "/"));
-  return { activeHref: item?.href ?? null, crumbs: [nav.crumbRoot, item?.label ?? "Страница"] };
+  const item = nav.items.find(
+    (i) => pathname === i.href || pathname.startsWith(i.href + "/"),
+  );
+  return {
+    activeHref: item?.href ?? null,
+    crumbs: [nav.crumbRoot, item?.label ?? "Страница"],
+  };
 }
